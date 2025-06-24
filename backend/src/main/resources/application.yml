@@ -5,7 +5,7 @@ spring:
   # MongoDB Configuration
   data:
     mongodb:
-      uri: REDACTED_MONGODB_URI
+      uri: ${MONGODB_URI}
       database: aiart
   
   # Security Configuration
@@ -51,25 +51,25 @@ app:
   # AI Services Configuration
   ai:
     gemini:
-      api-key: REDACTED_GEMINI_API_KEY
+      api-key: ${GEMINI_API_KEY}
       base-url: https://generativelanguage.googleapis.com/v1beta/models
     stability:
-      api-key: REDACTED_STABILITY_API_KEY
+      api-key: ${STABILITY_API_KEY}
       base-url: https://api.stability.ai/v1/generation
   
   # IPFS Configuration
   ipfs:
     pinata:
-      api-key: REDACTED_PINATA_API_KEY
-      api-secret: REDACTED_PINATA_API_SECRET
-      jwt: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySW5mb3JtYXRpb24iOnsiaWQiOiI3NzE2NzRhZi0yZTI5LTQwOGMtOWI1NS02OGNjYzY1MzM2MWEiLCJlbWFpbCI6Imxha3NoeWFqMTQzQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJwaW5fcG9saWN5Ijp7InJlZ2lvbnMiOlt7ImRlc2lyZWRSZXBsaWNhdGlvbkNvdW50IjoxLCJpZCI6IkZSQTEifSx7ImRlc2lyZWRSZXBsaWNhdGlvbkNvdW50IjoxLCJpZCI6Ik5ZQzEifV0sInZlcnNpb24iOjF9LCJtZmFfZW5hYmxlZCI6ZmFsc2UsInN0YXR1cyI6IkFDVElWRSJ9LCJhdXRoZW50aWNhdGlvblR5cGUiOiJzY29wZWRLZXkiLCJzY29wZWRLZXlLZXkiOiI4NDUyZWYxNmU0ZTIxNjcwNDM1YiIsInNjb3BlZEtleVNlY3JldCI6IjM0NTdkNGY3YTYwMGYwZjk4M2I5YmZkMzM5M2ZmYWFiN2NmZjkyZDc5ZTkxZWU5NWVjN2EyOTg2MGY2NDgwOWUiLCJleHAiOjE3ODE1NDQ1ODN9.IHxMor5IyxL_HNMr6RBODoyMEBtuOyxEpj_F9CDAf0s
+      api-key: ${PINATA_API_KEY}
+      api-secret: ${PINATA_API_SECRET}
+      jwt: ${PINATA_JWT}
       base-url: https://api.pinata.cloud
   
   # Blockchain Configuration
   blockchain:
-    rpc-url: ${RPC_URL:https://eth-goerli.alchemyapi.io/v2/REDACTED_ALCHEMY_API_KEY}
-    contract-address: ${CONTRACT_ADDRESS:0x0000000000000000000000000000000000000000}
-    private-key: ${PRIVATE_KEY:REDACTED_PRIVATE_KEY
+    rpc-url: ${RPC_URL}
+    contract-address: ${CONTRACT_ADDRESS}
+    private-key: ${PRIVATE_KEY}
   
   # Frontend Configuration
   frontend:
@@ -78,7 +78,7 @@ app:
   # WebSocket Configuration
   websocket:
     endpoint: ${WS_ENDPOINT:/ws}
-    allowed-origins: ${FRONTEND_URL:http://localhost:3000}
+    allowed-origins: ${WS_ALLOWED_ORIGINS:http://localhost:3000}
 
 # SpringDoc OpenAPI Configuration
 springdoc:

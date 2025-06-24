@@ -33,6 +33,18 @@ public class ApiController {
     private final MarketplaceService marketplaceService;
 
     /**
+     * Health check endpoint
+     */
+    @GetMapping("/health")
+    public ResponseEntity<Map<String, Object>> health() {
+        return ResponseEntity.ok(Map.of(
+            "status", "UP",
+            "service", "AI Art NFT Marketplace API",
+            "timestamp", System.currentTimeMillis()
+        ));
+    }
+
+    /**
      * Generate AI art with metadata
      */
     @PostMapping("/generate")
